@@ -24,6 +24,7 @@
   align-items: center;
   justify-content: space-between;
   height: 80px;
+  position: relative;
 }
 
 .logo {
@@ -242,15 +243,16 @@
   }
 
   .nav {
-    position: fixed;
-    top: 110px;
+    position: absolute;
+    top: 100%;
     left: -100%;
-    width: 80%;
-    height: calc(100vh - 110px);
+    width: 280px;
+    height: calc(100vh - 80px);
     background: var(--background);
     border-right: 1px solid var(--border);
     transition: left 0.4s ease;
     box-shadow: var(--shadow-lg);
+    z-index: 1000;
   }
 
   .navActive {
@@ -259,15 +261,56 @@
 
   .navList {
     flex-direction: column;
-    padding: 40px 20px;
-    gap: 20px;
+    padding: 30px 20px;
+    gap: 15px;
   }
 
   .navLink {
-    font-size: 16px;
+    font-size: 15px;
   }
   
   .logo {
-    font-size: 20px;
+    font-size: 18px;
+  }
+
+  .logoSubtitle {
+    display: none; /* Hide tagline on mobile to avoid overlapping logo container */
+  }
+
+  .actions {
+    gap: 10px;
+  }
+
+  .userMenu {
+    gap: 8px;
+  }
+
+  .accountBtn {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+
+  .logoutBtn {
+    font-size: 10px;
+    padding: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 16px;
+  }
+  
+  .actions {
+    gap: 8px;
+  }
+  
+  .userMenu {
+    gap: 4px;
+  }
+
+  .accountBtn {
+    font-size: 10px;
+    padding: 3px 6px;
   }
 }

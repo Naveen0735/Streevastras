@@ -153,18 +153,48 @@
   .sidebar {
     width: 100%;
     border-right: none;
-    border-bottom: 2px solid var(--secondary);
-    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #1e2530;
   }
   .brand {
-    margin-bottom: 15px;
+    margin-bottom: 0;
+    text-align: center;
   }
   .nav {
     flex-direction: row;
     flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .navLink {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .sidebarFooter {
+    border-top: none;
+    padding-top: 0;
+    text-align: center;
+    margin-top: 5px;
   }
   .topbar {
-    padding: 0 15px;
+    height: auto;
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    text-align: center;
+  }
+  .topbarLeft h3 {
+    font-size: 14px;
+  }
+  .topbarRight {
+    justify-content: center;
+    width: 100%;
+    gap: 15px;
   }
   .mainContent {
     padding: 15px;
