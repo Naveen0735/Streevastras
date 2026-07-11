@@ -8,6 +8,8 @@
   gap: 25px;
   position: sticky;
   top: 100px;
+  /* Ensure it has a solid background always */
+  z-index: 10;
 }
 
 .mobileToggleRow {
@@ -45,6 +47,7 @@
   cursor: pointer;
   font-weight: 500;
   text-decoration: underline;
+  white-space: nowrap;
 }
 
 .clearBtn:hover {
@@ -124,6 +127,7 @@
   color: #ffffff;
   background: #ffffff;
   transition: var(--transition);
+  flex-shrink: 0;
 }
 
 .itemActive .checkbox {
@@ -234,14 +238,20 @@
   color: var(--muted);
 }
 
-/* Mobile Responsiveness for collapsible drawer */
+/* =========================================
+   MOBILE: Collapsible drawer (≤ 992px)
+   ========================================= */
 @media (max-width: 992px) {
   .sidebar {
     position: relative;
     top: 0;
-    padding: 16px;
+    padding: 12px 16px;
     gap: 0;
     width: 100%;
+    /* Critical: solid background so it never becomes transparent */
+    background: var(--surface);
+    z-index: 20;
+    box-shadow: none;
   }
 
   .mobileToggleRow {
@@ -249,6 +259,7 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    min-height: 44px;
   }
 
   .mobileToggleBtn {
@@ -270,10 +281,12 @@
     background: var(--primary-hover);
   }
 
+  /* Filter content hidden by default on mobile */
   .filterContent {
-    display: none; /* Collapse filters by default */
+    display: none;
   }
 
+  /* When sidebar has .sidebarExpanded class, reveal filters */
   .sidebarExpanded .filterContent {
     display: flex;
     flex-direction: column;
@@ -282,9 +295,11 @@
     padding-top: 20px;
     margin-top: 16px;
     width: 100%;
+    /* Solid background to prevent bleed-through */
+    background: var(--surface);
   }
 
-  /* Hide double header on mobile */
+  /* Hide duplicate header inside filterContent on mobile */
   .filterContent .sectionHeader {
     display: none;
   }
