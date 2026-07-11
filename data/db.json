@@ -1,0 +1,383 @@
+{
+  "users": [
+    {
+      "id": "admin-id-1234",
+      "name": "Streevastras Admin",
+      "email": "admin@streevastras.com",
+      "phone": "9876543210",
+      "password_hash": "$2b$10$XsBG3mIgg02dP1RH4BFw7uZZ7VmapocBgdtPU5lnUYr.qBa0bywae",
+      "role": "admin",
+      "created_at": "2026-07-11T05:38:50.999Z"
+    },
+    {
+      "id": "customer-id-1234",
+      "name": "Naveen Kumar",
+      "email": "customer@example.com",
+      "phone": "9999988888",
+      "password_hash": "$2b$10$XsBG3mIgg02dP1RH4BFw7uZZ7VmapocBgdtPU5lnUYr.qBa0bywae",
+      "role": "customer",
+      "created_at": "2026-07-11T05:38:50.999Z"
+    },
+    {
+      "name": "Priya Patel",
+      "email": "priya@example.com",
+      "phone": "9876543210",
+      "password_hash": "$2b$10$FcSwHKngNsGBnJAUXEPE5eZneyDHDobSpqXaMk7f3mgqEeV50YMUa",
+      "role": "customer",
+      "id": "u_mqlg4ntpc",
+      "created_at": "2026-07-11T05:42:02.295Z"
+    },
+    {
+      "name": "Matta Naveen",
+      "email": "kumarnaveen8901@gmail.com",
+      "phone": "7416416296",
+      "password_hash": "$2b$10$xQXLznkoNL750We12C/l8.gq855j4zevwlPOIRyGHSuXb9v8CBdc.",
+      "role": "customer",
+      "id": "u_ss9yf0z6r",
+      "created_at": "2026-07-11T05:47:22.100Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "name": "Maroon Rayon Silk 3pc Kurta Set",
+      "description": "Step into grace with our beautiful Maroon Rayon Silk Kurta Set. Adorned with delicate golden embroidery around the neckline, this set is perfect for festive wear and elegant family gatherings. Soft, breathable, and rich in touch.",
+      "category": "Kurta Sets",
+      "fabric": "Rayon Silk",
+      "price": 1899,
+      "offer_price": 1499,
+      "set_contents": "3 piece: Kurta, Bottom, Dupatta",
+      "is_active": true,
+      "created_at": "2026-07-06T05:38:50.999Z"
+    },
+    {
+      "id": "p2",
+      "name": "Indigo Floral Anarkali Kurta Set",
+      "description": "A timeless silhouette featuring deep indigo block prints on premium mulmul cotton. Includes a matching churidar pants and a lightweight chiffon dupatta with border lace. Breathable fabric tailored for effortless charm.",
+      "category": "Kurta Sets",
+      "fabric": "Mulmul Cotton",
+      "price": 2499,
+      "offer_price": 1999,
+      "set_contents": "3 piece: Anarkali Kurta, Churidar, Dupatta",
+      "is_active": true,
+      "created_at": "2026-07-08T05:38:50.999Z"
+    },
+    {
+      "id": "p3",
+      "name": "Teal Cotton Printed A-Line Kurta Set",
+      "description": "Chic everyday ethnic wear. Designed with an elegant A-line cut, comfortable side slits, and geometric border details. Paired with coordinating straight fit pants.",
+      "category": "Kurta Sets",
+      "fabric": "Pure Cotton",
+      "price": 1299,
+      "offer_price": 999,
+      "set_contents": "2 piece: Kurta, Straight Pants",
+      "is_active": true,
+      "created_at": "2026-07-10T05:38:50.999Z"
+    },
+    {
+      "id": "p4",
+      "name": "Magenta Banarasi Georgette Saree",
+      "description": "A masterpiece woven in traditional Banarasi style. Made from premium georgette fabric featuring golden zari bootas and an intricate pallu border. Includes unstitched running blouse material.",
+      "category": "Sarees",
+      "fabric": "Banarasi Georgette",
+      "price": 3499,
+      "offer_price": 2999,
+      "set_contents": "Saree with Unstitched Blouse Fabric (6.3 meters total)",
+      "is_active": true,
+      "created_at": "2026-07-01T05:38:50.999Z"
+    },
+    {
+      "id": "p5",
+      "name": "Mustard Chanderi Silk Saree",
+      "description": "Glow in this vibrant Mustard Chanderi Silk Saree. Extremely lightweight with a subtle sheen, finished with silver border piping. Perfect choice for pujas and intimate celebrations.",
+      "category": "Sarees",
+      "fabric": "Chanderi Silk",
+      "price": 2199,
+      "offer_price": 1799,
+      "set_contents": "Saree with Unstitched Blouse Fabric (6.3 meters total)",
+      "is_active": true,
+      "created_at": "2026-07-03T05:38:50.999Z"
+    },
+    {
+      "id": "p6",
+      "name": "Crimson Phulkari Chiffon Dupatta",
+      "description": "Liven up any plain kurta with this heavy Crimson Phulkari Dupatta. Exquisite multicolored geometric threadwork hand-embroidered by local artisans. Finished with a gold gota patti border.",
+      "category": "Dupattas",
+      "fabric": "Chiffon Silk",
+      "price": 899,
+      "offer_price": 699,
+      "set_contents": "1 piece Dupatta (2.5 meters)",
+      "is_active": true,
+      "created_at": "2026-06-26T05:38:50.999Z"
+    },
+    {
+      "id": "p7",
+      "name": "Sage Green Organza Floral Dupatta",
+      "description": "Ethereal and airy. Made from premium glass organza, featuring hand-painted pastel floral motifs and delicate scalloped borders.",
+      "category": "Dupattas",
+      "fabric": "Organza Silk",
+      "price": 799,
+      "offer_price": 599,
+      "set_contents": "1 piece Dupatta (2.5 meters)",
+      "is_active": true,
+      "created_at": "2026-06-29T05:38:50.999Z"
+    }
+  ],
+  "product_variants": [
+    {
+      "id": "pv7",
+      "product_id": "p2",
+      "size": "S",
+      "color": "Indigo Blue",
+      "color_code": "#4b0082",
+      "stock_quantity": 2
+    },
+    {
+      "id": "pv8",
+      "product_id": "p2",
+      "size": "M",
+      "color": "Indigo Blue",
+      "color_code": "#4b0082",
+      "stock_quantity": 1
+    },
+    {
+      "id": "pv9",
+      "product_id": "p2",
+      "size": "L",
+      "color": "Indigo Blue",
+      "color_code": "#4b0082",
+      "stock_quantity": 5
+    },
+    {
+      "id": "pv10",
+      "product_id": "p2",
+      "size": "XL",
+      "color": "Indigo Blue",
+      "color_code": "#4b0082",
+      "stock_quantity": 0
+    },
+    {
+      "id": "pv11",
+      "product_id": "p3",
+      "size": "S",
+      "color": "Teal",
+      "color_code": "#008080",
+      "stock_quantity": 15
+    },
+    {
+      "id": "pv12",
+      "product_id": "p3",
+      "size": "M",
+      "color": "Teal",
+      "color_code": "#008080",
+      "stock_quantity": 20
+    },
+    {
+      "id": "pv13",
+      "product_id": "p3",
+      "size": "L",
+      "color": "Teal",
+      "color_code": "#008080",
+      "stock_quantity": 10
+    },
+    {
+      "id": "pv14",
+      "product_id": "p4",
+      "size": "FS",
+      "color": "Magenta Pink",
+      "color_code": "#FF007F",
+      "stock_quantity": 10
+    },
+    {
+      "id": "pv15",
+      "product_id": "p5",
+      "size": "FS",
+      "color": "Mustard Yellow",
+      "color_code": "#E1AD01",
+      "stock_quantity": 6
+    },
+    {
+      "id": "pv16",
+      "product_id": "p6",
+      "size": "FS",
+      "color": "Crimson Red",
+      "color_code": "#DC143C",
+      "stock_quantity": 15
+    },
+    {
+      "id": "pv17",
+      "product_id": "p7",
+      "size": "FS",
+      "color": "Sage Green",
+      "color_code": "#8FBC8F",
+      "stock_quantity": 8
+    },
+    {
+      "id": "pv1",
+      "product_id": "p1",
+      "size": "S",
+      "color": "Maroon",
+      "color_code": "#800000",
+      "stock_quantity": 7
+    },
+    {
+      "id": "pv2",
+      "product_id": "p1",
+      "size": "M",
+      "color": "Maroon",
+      "color_code": "#800000",
+      "stock_quantity": 4
+    },
+    {
+      "id": "pv3",
+      "product_id": "p1",
+      "size": "L",
+      "color": "Maroon",
+      "color_code": "#800000",
+      "stock_quantity": 12
+    },
+    {
+      "id": "pv4",
+      "product_id": "p1",
+      "size": "XL",
+      "color": "Maroon",
+      "color_code": "#800000",
+      "stock_quantity": 2
+    },
+    {
+      "id": "pv5",
+      "product_id": "p1",
+      "size": "S",
+      "color": "Emerald Green",
+      "color_code": "#046307",
+      "stock_quantity": 8
+    },
+    {
+      "id": "pv6",
+      "product_id": "p1",
+      "size": "M",
+      "color": "Emerald Green",
+      "color_code": "#046307",
+      "stock_quantity": 3
+    }
+  ],
+  "product_images": [
+    {
+      "id": "img1_1",
+      "product_id": "p1",
+      "image_url": "/images/products/kurta1_front.jpg",
+      "sort_order": 1
+    },
+    {
+      "id": "img1_2",
+      "product_id": "p1",
+      "image_url": "/images/products/kurta1_folded.jpg",
+      "sort_order": 2
+    },
+    {
+      "id": "img1_3",
+      "product_id": "p1",
+      "image_url": "/images/products/kurta1_close.jpg",
+      "sort_order": 3
+    },
+    {
+      "id": "img2_1",
+      "product_id": "p2",
+      "image_url": "/images/products/kurta2_front.jpg",
+      "sort_order": 1
+    },
+    {
+      "id": "img2_2",
+      "product_id": "p2",
+      "image_url": "/images/products/kurta2_folded.jpg",
+      "sort_order": 2
+    },
+    {
+      "id": "img3_1",
+      "product_id": "p3",
+      "image_url": "/images/products/kurta3_front.jpg",
+      "sort_order": 1
+    },
+    {
+      "id": "img4_1",
+      "product_id": "p4",
+      "image_url": "/images/products/saree1_front.jpg",
+      "sort_order": 1
+    },
+    {
+      "id": "img4_2",
+      "product_id": "p4",
+      "image_url": "/images/products/saree1_detail.jpg",
+      "sort_order": 2
+    },
+    {
+      "id": "img5_1",
+      "product_id": "p5",
+      "image_url": "/images/products/saree2_front.jpg",
+      "sort_order": 1
+    },
+    {
+      "id": "img6_1",
+      "product_id": "p6",
+      "image_url": "/images/products/dupatta1_front.jpg",
+      "sort_order": 1
+    },
+    {
+      "id": "img7_1",
+      "product_id": "p7",
+      "image_url": "/images/products/dupatta2_front.jpg",
+      "sort_order": 1
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord1",
+      "user_id": "customer-id-1234",
+      "status": "Delivered",
+      "total_amount": 1499,
+      "discount_amount": 0,
+      "shipping_address": {
+        "name": "Naveen Kumar",
+        "address_line": "123, Green Meadows Layout",
+        "city": "Bangalore",
+        "state": "Karnataka",
+        "pincode": "560037",
+        "phone": "9999988888"
+      },
+      "payment_status": "Paid",
+      "payment_details": {
+        "method": "Simulated",
+        "transaction_id": "tx_992384"
+      },
+      "created_at": "2026-07-07T05:38:50.999Z"
+    }
+  ],
+  "order_items": [
+    {
+      "id": "oi1",
+      "order_id": "ord1",
+      "product_variant_id": "pv1",
+      "quantity": 1,
+      "price_at_purchase": 1499
+    }
+  ],
+  "offers": [
+    {
+      "id": "off1",
+      "title": "Festive Combo Offer",
+      "description": "Buy Any 2 Kurta Sets @ ₹1500! (Discount applied automatically at checkout)",
+      "type": "combo",
+      "expires_at": "2026-08-10T05:38:50.999Z",
+      "is_active": true
+    },
+    {
+      "id": "off2",
+      "title": "Special Discount Banner",
+      "description": "Get an extra 5% off on all sarees using simulated coupon code FESTIVE5",
+      "type": "flat_discount",
+      "discount_percentage": 5,
+      "expires_at": "2026-07-26T05:38:50.999Z",
+      "is_active": true
+    }
+  ]
+}

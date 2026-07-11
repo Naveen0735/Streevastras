@@ -1,0 +1,135 @@
+.authContainer {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: var(--background);
+  font-family: var(--font-sans);
+}
+
+.authCard {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 40px;
+  border-radius: var(--radius-sm);
+  max-width: 450px;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .authCard {
+    padding: 24px;
+  }
+}
+
+.pretitle {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--primary);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.divider {
+  width: 30px;
+  height: 2px;
+  background: var(--secondary);
+  margin: 15px 0 25px 0;
+}
+
+.forgotLink {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.forgotLink:hover {
+  color: var(--primary);
+}
+
+.errorText {
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.successBanner {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  border: 1px solid #c8e6c9;
+  margin-bottom: 20px;
+  text-align: left;
+  width: 100%;
+}
+
+.authBtn {
+  width: 100%;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.switchAuthText {
+  margin-top: 25px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.switchLink {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.switchLink:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+.demoAccounts {
+  background: var(--surface-accent);
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: var(--radius-sm);
+  margin-top: 30px;
+  text-align: left;
+  width: 100%;
+}
+
+.demoAccounts h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  color: var(--foreground);
+}
+
+.demoAccounts p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 4px;
+}
+
+.demoAccounts p:last-child {
+  margin-bottom: 0;
+}

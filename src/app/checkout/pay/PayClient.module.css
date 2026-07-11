@@ -1,0 +1,202 @@
+.gatewayContainer {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  max-width: 500px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.gatewayHeader {
+  background: #1a252f; /* Dark Slate Header */
+  color: #ffffff;
+  padding: 24px;
+  text-align: center;
+}
+
+.gatewayHeader h2 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.gatewayHeader span {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.amountBanner {
+  background: var(--surface-accent);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.amountBanner span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.amountBanner strong {
+  font-size: 22px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.gatewayBody {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.upiContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+}
+
+.upiContainer h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.upiContainer p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.qrWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.qrCode {
+  width: 180px;
+  height: 180px;
+}
+
+.timerBadge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--surface-accent);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.actionRow {
+  width: 100%;
+}
+
+.actionBtn {
+  width: 100%;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Card Form styles */
+.cardForm h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+/* OTP verification styles */
+.visaHeader {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 15px;
+}
+
+.visaHeader h3 {
+  font-size: 15px;
+  color: #1565c0;
+  font-weight: 700;
+  margin-bottom: 4px;
+  border: none;
+  padding: 0;
+}
+
+.visaHeader span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.otpNotice {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--foreground);
+  margin-bottom: 20px;
+}
+
+.errorText {
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  width: 100%;
+}
+
+.failSimPanel {
+  background: #fff3e0;
+  border: 1px solid #ffe0b2;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+}
+
+.failSimLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #e65100;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.failSimCheckbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.gatewayFooter {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  text-align: center;
+}
+
+.cancelLink {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.cancelLink:hover {
+  color: var(--primary);
+}

@@ -1,0 +1,169 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--secondary);
+}
+
+.imageLink {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--surface-accent);
+}
+
+.imageWrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover .image {
+  transform: scale(1.05);
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  z-index: 10;
+  padding: 4px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.comboBadge {
+  left: 12px;
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+.outOfStockBadge {
+  right: 12px;
+  background: var(--error);
+  color: #ffffff;
+}
+
+.lowStockBadge {
+  right: 12px;
+  background: var(--warning);
+  color: #ffffff;
+}
+
+.details {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.category {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--primary);
+  letter-spacing: 0.05em;
+}
+
+.fabric {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.nameLink {
+  margin-bottom: 12px;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--foreground);
+  line-height: 1.3;
+  /* Multi-line truncation */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 42px;
+}
+
+.nameLink:hover .name {
+  color: var(--primary);
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  margin-top: auto;
+}
+
+.price {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.offerPrice {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.originalPrice {
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.viewButton {
+  display: block;
+  text-align: center;
+  background: var(--surface-accent);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  padding: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: var(--transition);
+  border-radius: var(--radius-sm);
+}
+
+.viewButton:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}

@@ -1,0 +1,139 @@
+.footer {
+  background: #231c1b; /* Rich Velvet Charcoal */
+  color: #d8cfcd;
+  padding: 60px 0 20px 0;
+  border-top: 2px solid var(--secondary);
+  font-family: var(--font-sans);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: var(--secondary);
+  margin-bottom: 5px;
+}
+
+.tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  color: #ffffff;
+  letter-spacing: 0.1em;
+  margin-bottom: 15px;
+}
+
+.description {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: #ffffff;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background: var(--secondary);
+}
+
+.links {
+  list-style: none;
+}
+
+.links li {
+  margin-bottom: 12px;
+}
+
+.links a {
+  font-size: 13px;
+  color: #d8cfcd;
+}
+
+.links a:hover {
+  color: var(--secondary);
+  padding-left: 5px;
+}
+
+.contactText {
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.contactText strong {
+  color: #ffffff;
+}
+
+.bottom {
+  border-top: 1px solid #3c3230;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.copyright {
+  font-size: 12px;
+}
+
+.adminLinkContainer {
+  display: flex;
+}
+
+.adminLink {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border: 1px solid #3c3230;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.adminLink:hover {
+  color: var(--secondary);
+  border-color: var(--secondary);
+}
+
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
