@@ -1,15 +1,21 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import TurnstileWidget from '@/components/TurnstileWidget';
 import styles from './AdminLogin.module.css';
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [form, setForm] = useState({ email: '', password: '' });
+  const [form, setForm] = useState({ email: '', password: '', website: '' });
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -24,7 +30,12 @@ export default function AdminLoginPage() {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form)
+        body: JSON.stringify({
+          email: form.email,
+          password: form.password,
+          website: form.website,
+          ...(turnstileToken ? { turnstileToken } : {}),
+        }),
       });
 
       if (res.ok) {
@@ -33,7 +44,6 @@ export default function AdminLoginPage() {
           router.refresh();
           router.push('/admin/dashboard');
         } else {
-          // If not admin, sign out immediately
           await fetch('/api/auth/logout', { method: 'POST' });
           setErrorMsg('Access Denied: User role is not administrator.');
         }
@@ -41,7 +51,7 @@ export default function AdminLoginPage() {
         const data = await res.json();
         setErrorMsg(data.error || 'Invalid credentials.');
       }
-    } catch (e) {
+    } catch {
       setErrorMsg('A network error occurred.');
     } finally {
       setLoading(false);
@@ -57,6 +67,20 @@ export default function AdminLoginPage() {
         </div>
 
         <form onSubmit={handleAdminLogin} className={styles.form}>
+          {/* Honeypot field */}
+          <div style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true">
+            <label htmlFor="admin-website">Website</label>
+            <input
+              id="admin-website"
+              type="text"
+              name="website"
+              value={form.website}
+              onChange={handleChange}
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
+
           <div className="form-group">
             <label className="form-label" style={{ color: '#ecf0f1' }}>Admin Email</label>
             <input
@@ -66,7 +90,9 @@ export default function AdminLoginPage() {
               onChange={handleChange}
               className="form-input"
               style={{ background: '#1c222c', color: '#ffffff', borderColor: '#34495e' }}
-              placeholder="admin@streevastras.com"
+              placeholder="you@example.com"
+              maxLength={254}
+              autoComplete="email"
               required
             />
           </div>
@@ -81,9 +107,13 @@ export default function AdminLoginPage() {
               className="form-input"
               style={{ background: '#1c222c', color: '#ffffff', borderColor: '#34495e' }}
               placeholder="••••••••"
+              maxLength={128}
+              autoComplete="current-password"
               required
             />
           </div>
+
+          <TurnstileWidget onVerify={handleTurnstileVerify} theme="dark" />
 
           {errorMsg && <div className={styles.errorText}>{errorMsg}</div>}
 

@@ -1,61 +1,133 @@
-import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import { verifyJWT } from '@/lib/auth';
-import { db } from '@/lib/db';
+import { requireAdmin } from '@/lib/auth-guards';
+import { db, NotFoundError } from '@/lib/db';
+import {
+  checkRequestOrigin,
+  handleCorsOptions,
+  hasUnexpectedFields,
+  jsonError,
+  jsonOk,
+  parseJsonBody,
+  safeLogError,
+  sanitizeString,
+  validateIdParam,
+  validateIsoDate,
+  validatePositiveNumber,
+} from '@/lib/security';
+import type { OfferBanner } from '@/lib/types';
+
+const ALLOWED_METHODS = ['GET', 'PUT', 'OPTIONS'];
+const ALLOWED_PUT_FIELDS = [
+  'id',
+  'title',
+  'description',
+  'is_active',
+  'expires_at',
+  'discount_percentage',
+] as const;
+
+export function OPTIONS(request: Request) {
+  return handleCorsOptions(request, ALLOWED_METHODS);
+}
 
 export async function GET() {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('token')?.value;
-
-    if (!token) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
-    const payload = await verifyJWT(token);
-    if (!payload || payload.role !== 'admin') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const authResult = await requireAdmin();
+    if (!authResult.ok) return authResult.response;
 
     const offers = await db.getOffers();
-    return NextResponse.json({ success: true, offers });
-  } catch (error: any) {
-    console.error('Fetch offers error', error);
-    return NextResponse.json({ error: 'Failed to retrieve offers.' }, { status: 500 });
+    return jsonOk({ success: true, offers });
+  } catch (error) {
+    safeLogError('GET /api/admin/offers', error);
+    return jsonError('Failed to retrieve offers.', 500);
   }
 }
 
 export async function PUT(request: Request) {
+  const originCheck = checkRequestOrigin(request);
+  if (!originCheck.ok) {
+    return jsonError('Invalid request origin.', 403);
+  }
+
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('token')?.value;
+    const authResult = await requireAdmin(originCheck.allowedOrigin);
+    if (!authResult.ok) return authResult.response;
 
-    if (!token) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const parsed = await parseJsonBody(request, 4096);
+    if (!parsed.ok) {
+      return jsonError(parsed.error, parsed.status, { allowedOrigin: originCheck.allowedOrigin });
     }
 
-    const payload = await verifyJWT(token);
-    if (!payload || payload.role !== 'admin') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    if (hasUnexpectedFields(parsed.data, ALLOWED_PUT_FIELDS)) {
+      return jsonError('Unexpected fields in request.', 400, {
+        allowedOrigin: originCheck.allowedOrigin,
+      });
     }
 
-    const { id, title, description, is_active, expires_at, discount_percentage } = await request.json();
-
+    const id = validateIdParam(parsed.data.id);
     if (!id) {
-      return NextResponse.json({ error: 'Offer ID is required' }, { status: 400 });
+      return jsonError('Valid Offer ID is required.', 400, {
+        allowedOrigin: originCheck.allowedOrigin,
+      });
     }
 
-    const updated = await db.updateOffer(id, {
-      title,
-      description,
-      is_active,
-      expires_at,
-      discount_percentage: discount_percentage ? Number(discount_percentage) : undefined
-    });
+    const updates: Partial<Omit<OfferBanner, 'id'>> = {};
 
-    return NextResponse.json({ success: true, offer: updated });
-  } catch (error: any) {
-    console.error('Update offer error', error);
-    return NextResponse.json({ error: error.message || 'Failed to update offer.' }, { status: 500 });
+    if (parsed.data.title !== undefined) {
+      const title = sanitizeString(parsed.data.title, { min: 2, max: 100 });
+      if (!title) return jsonError('Invalid offer title.', 400, { allowedOrigin: originCheck.allowedOrigin });
+      updates.title = title;
+    }
+
+    if (parsed.data.description !== undefined) {
+      const description = sanitizeString(parsed.data.description, {
+        min: 2,
+        max: 500,
+        allowNewlines: true,
+      });
+      if (!description) {
+        return jsonError('Invalid offer description.', 400, { allowedOrigin: originCheck.allowedOrigin });
+      }
+      updates.description = description;
+    }
+
+    if (parsed.data.is_active !== undefined) {
+      if (typeof parsed.data.is_active !== 'boolean') {
+        return jsonError('Invalid is_active flag.', 400, { allowedOrigin: originCheck.allowedOrigin });
+      }
+      updates.is_active = parsed.data.is_active;
+    }
+
+    if (parsed.data.expires_at !== undefined) {
+      const expiresAt = validateIsoDate(parsed.data.expires_at);
+      if (!expiresAt) {
+        return jsonError('Invalid expiration date.', 400, { allowedOrigin: originCheck.allowedOrigin });
+      }
+      updates.expires_at = expiresAt;
+    }
+
+    if (parsed.data.discount_percentage !== undefined) {
+      const pct = validatePositiveNumber(parsed.data.discount_percentage, {
+        min: 1,
+        max: 90,
+        integer: true,
+      });
+      if (pct === null) {
+        return jsonError('Discount percentage must be an integer between 1 and 90.', 400, {
+          allowedOrigin: originCheck.allowedOrigin,
+        });
+      }
+      updates.discount_percentage = pct;
+    }
+
+    const updated = await db.updateOffer(id, updates);
+    return jsonOk({ success: true, offer: updated }, { allowedOrigin: originCheck.allowedOrigin });
+  } catch (error) {
+    if (error instanceof NotFoundError) {
+      return jsonError('Offer not found.', 404, { allowedOrigin: originCheck.allowedOrigin });
+    }
+    safeLogError('PUT /api/admin/offers', error);
+    return jsonError('Failed to update offer.', 500, {
+      allowedOrigin: originCheck.allowedOrigin,
+    });
   }
 }

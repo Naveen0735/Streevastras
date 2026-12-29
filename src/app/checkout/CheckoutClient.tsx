@@ -295,6 +295,7 @@ export default function CheckoutClient() {
                 value={shippingForm.name}
                 onChange={handleShippingChange}
                 className="form-input"
+                maxLength={100}
                 required
               />
             </div>
@@ -306,6 +307,7 @@ export default function CheckoutClient() {
                 value={shippingForm.phone}
                 onChange={handleShippingChange}
                 className="form-input"
+                maxLength={15}
                 required
               />
             </div>
@@ -319,6 +321,7 @@ export default function CheckoutClient() {
               value={shippingForm.email}
               onChange={handleShippingChange}
               className="form-input"
+              maxLength={254}
               required
               disabled={isAuthenticated}
             />
@@ -350,6 +353,7 @@ export default function CheckoutClient() {
                 value={shippingForm.address_line}
                 onChange={handleShippingChange}
                 className="form-input"
+                maxLength={250}
                 required
               />
             </div>
@@ -471,8 +475,8 @@ export default function CheckoutClient() {
                 <span className={styles.radioDot}></span>
               </div>
               <div className={styles.methodDetails}>
-                <strong>💳 Credit / Debit Card</strong>
-                <span>Pay via Visa, Mastercard, RuPay, or Maestro</span>
+                <strong>💳 Card (Demo Preview)</strong>
+                <span>Simulated option — no card details will be requested</span>
               </div>
             </div>
 
@@ -484,8 +488,8 @@ export default function CheckoutClient() {
                 <span className={styles.radioDot}></span>
               </div>
               <div className={styles.methodDetails}>
-                <strong>📱 UPI Instant Transfer</strong>
-                <span>Scan QR Code via GPay, PhonePe, Paytm, or BHIM</span>
+                <strong>📱 Instant Transfer (Demo Preview)</strong>
+                <span>Simulated option — no real transfer will be made</span>
               </div>
             </div>
 
@@ -497,8 +501,8 @@ export default function CheckoutClient() {
                 <span className={styles.radioDot}></span>
               </div>
               <div className={styles.methodDetails}>
-                <strong>💼 Mobile Wallets</strong>
-                <span>Link PhonePe, Paytm Wallet, or Amazon Pay</span>
+                <strong>💼 Mobile Wallet (Demo Preview)</strong>
+                <span>Simulated option — no wallet login will be requested</span>
               </div>
             </div>
           </div>

@@ -172,11 +172,20 @@ export default function AdminOrdersPage() {
 
                       {/* Transaction info */}
                       <div className={styles.gridCol}>
-                        <h4>Simulated Stripe Transaction</h4>
+                        <h4>Payment Details</h4>
                         <p style={{ marginTop: '8px', lineHeight: 1.6 }}>
-                          <strong>Gateway method:</strong> {order.payment_details?.method || 'Simulated'}<br />
+                          <strong>Gateway method:</strong> {order.payment_details?.method || 'Simulated Demo'}<br />
                           <strong>Transaction ID:</strong> <code>{order.payment_details?.transaction_id || 'N/A'}</code><br />
-                          <strong>Payment Status:</strong> <span style={{ color: 'var(--success)', fontWeight: 'bold' }}>PAID</span><br />
+                          <strong>Payment Status:</strong>{' '}
+                          <span
+                            style={{
+                              color: order.payment_status === 'Paid' ? 'var(--success)' : 'var(--warning)',
+                              fontWeight: 'bold',
+                            }}
+                          >
+                            {order.payment_status.toUpperCase()}
+                          </span>
+                          <br />
                           <strong>Combo discounts:</strong> {formatCurrency(order.discount_amount)}
                         </p>
                       </div>

@@ -1,77 +1,85 @@
-import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import { verifyJWT } from '@/lib/auth';
+import { requireAuth } from '@/lib/auth-guards';
 import { db } from '@/lib/db';
+import {
+  checkRequestOrigin,
+  handleCorsOptions,
+  hasUnexpectedFields,
+  jsonError,
+  jsonOk,
+  parseJsonBody,
+  safeLogError,
+  sanitizeString,
+  validatePhone,
+} from '@/lib/security';
+
+const ALLOWED_METHODS = ['GET', 'PUT', 'OPTIONS'];
+const ALLOWED_PUT_FIELDS = ['name', 'phone'] as const;
+
+export function OPTIONS(request: Request) {
+  return handleCorsOptions(request, ALLOWED_METHODS);
+}
 
 export async function GET() {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('token')?.value;
+    const authResult = await requireAuth();
+    if (!authResult.ok) return authResult.response;
 
-    if (!token) {
-      return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
-    }
-
-    const payload = await verifyJWT(token);
-    if (!payload) {
-      return NextResponse.json({ error: 'Invalid or expired token' }, { status: 401 });
-    }
-
-    const user = await db.getUserByEmail(payload.email);
-    if (!user) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 });
-    }
-
-    return NextResponse.json({
-      success: true,
-      user: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        phone: user.phone,
-        role: user.role,
-        created_at: user.created_at
-      }
-    });
-  } catch (error: any) {
-    console.error('Auth verification error', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return jsonOk({ success: true, user: authResult.auth.user });
+  } catch (error) {
+    safeLogError('GET /api/auth/me', error);
+    return jsonError('Internal Server Error', 500);
   }
 }
 
 export async function PUT(request: Request) {
+  const originCheck = checkRequestOrigin(request);
+  if (!originCheck.ok) {
+    return jsonError('Invalid request origin.', 403);
+  }
+
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('token')?.value;
+    const authResult = await requireAuth(originCheck.allowedOrigin);
+    if (!authResult.ok) return authResult.response;
 
-    if (!token) {
-      return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+    const parsed = await parseJsonBody(request, 2048);
+    if (!parsed.ok) {
+      return jsonError(parsed.error, parsed.status, { allowedOrigin: originCheck.allowedOrigin });
     }
 
-    const payload = await verifyJWT(token);
-    if (!payload) {
-      return NextResponse.json({ error: 'Invalid or expired token' }, { status: 401 });
+    if (hasUnexpectedFields(parsed.data, ALLOWED_PUT_FIELDS)) {
+      return jsonError('Unexpected fields in request.', 400, {
+        allowedOrigin: originCheck.allowedOrigin,
+      });
     }
 
-    const { name, phone } = await request.json();
+    const name = sanitizeString(parsed.data.name, { min: 2, max: 100 });
+    const phone = validatePhone(parsed.data.phone);
+
     if (!name || !phone) {
-      return NextResponse.json({ error: 'Name and phone are required' }, { status: 400 });
+      return jsonError('Please provide a valid name (2-100 chars) and phone number.', 400, {
+        allowedOrigin: originCheck.allowedOrigin,
+      });
     }
 
-    const updatedUser = await db.updateUserProfile(payload.id, { name, phone });
+    const updatedUser = await db.updateUserProfile(authResult.auth.user.id, { name, phone });
 
-    return NextResponse.json({
-      success: true,
-      user: {
-        id: updatedUser.id,
-        name: updatedUser.name,
-        email: updatedUser.email,
-        phone: updatedUser.phone,
-        role: updatedUser.role
-      }
+    return jsonOk(
+      {
+        success: true,
+        user: {
+          id: updatedUser.id,
+          name: updatedUser.name,
+          email: updatedUser.email,
+          phone: updatedUser.phone,
+          role: updatedUser.role,
+        },
+      },
+      { allowedOrigin: originCheck.allowedOrigin }
+    );
+  } catch (error) {
+    safeLogError('PUT /api/auth/me', error);
+    return jsonError('Unable to update profile right now.', 500, {
+      allowedOrigin: originCheck.allowedOrigin,
     });
-  } catch (error: any) {
-    console.error('Update profile error', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

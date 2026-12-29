@@ -1,15 +1,21 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import TurnstileWidget from '@/components/TurnstileWidget';
 import styles from './Auth.module.css';
 
 export default function LoginPage() {
   const router = useRouter();
-  const [form, setForm] = useState({ email: '', password: '' });
+  const [form, setForm] = useState({ email: '', password: '', website: '' });
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -24,7 +30,12 @@ export default function LoginPage() {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form)
+        body: JSON.stringify({
+          email: form.email,
+          password: form.password,
+          website: form.website,
+          ...(turnstileToken ? { turnstileToken } : {}),
+        }),
       });
 
       if (res.ok) {
@@ -39,7 +50,7 @@ export default function LoginPage() {
         const data = await res.json();
         setErrorMsg(data.error || 'Invalid credentials. Please try again.');
       }
-    } catch (e) {
+    } catch {
       setErrorMsg('A network error occurred. Please try again.');
     } finally {
       setLoading(false);
@@ -52,8 +63,22 @@ export default function LoginPage() {
         <span className={styles.pretitle}>Welcome Back</span>
         <h1 className={styles.title}>Boutique Login</h1>
         <div className={styles.divider}></div>
-        
+
         <form onSubmit={handleLogin} style={{ width: '100%' }}>
+          {/* Honeypot field for bot detection */}
+          <div style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true">
+            <label htmlFor="login-website">Website</label>
+            <input
+              id="login-website"
+              type="text"
+              name="website"
+              value={form.website}
+              onChange={handleChange}
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
+
           <div className="form-group">
             <label className="form-label">Email Address</label>
             <input
@@ -63,7 +88,9 @@ export default function LoginPage() {
               onChange={handleChange}
               className="form-input"
               required
-              placeholder="e.g. customer@example.com"
+              maxLength={254}
+              autoComplete="email"
+              placeholder="you@example.com"
             />
           </div>
 
@@ -81,9 +108,13 @@ export default function LoginPage() {
               onChange={handleChange}
               className="form-input"
               required
+              maxLength={128}
+              autoComplete="current-password"
               placeholder="••••••••"
             />
           </div>
+
+          <TurnstileWidget onVerify={handleTurnstileVerify} />
 
           {errorMsg && <div className={styles.errorText}>{errorMsg}</div>}
 
@@ -97,22 +128,11 @@ export default function LoginPage() {
         </form>
 
         <p className={styles.switchAuthText}>
-          Don't have an account?{' '}
+          Don&apos;t have an account?{' '}
           <Link href="/signup" className={styles.switchLink}>
             Sign Up
           </Link>
         </p>
-
-        {/* Demo Accounts Panel */}
-        <div className={styles.demoAccounts}>
-          <h4>Demo Access Logins:</h4>
-          <p>
-            👤 <strong>Customer:</strong> <code>customer@example.com</code> / <code>admin123</code>
-          </p>
-          <p>
-            🔑 <strong>Admin Role:</strong> <code>admin@streevastras.com</code> / <code>admin123</code>
-          </p>
-        </div>
       </div>
     </div>
   );

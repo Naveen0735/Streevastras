@@ -215,6 +215,8 @@ export default function DashboardPage() {
                       value={profileForm.name}
                       onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
                       className="form-input"
+                      minLength={2}
+                      maxLength={100}
                       required
                     />
                   </div>
@@ -225,6 +227,7 @@ export default function DashboardPage() {
                       value={profileForm.phone}
                       onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
                       className="form-input"
+                      maxLength={15}
                       required
                     />
                   </div>

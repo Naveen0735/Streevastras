@@ -26,9 +26,9 @@ export interface Product {
 export interface ProductVariant {
   id: string;
   product_id: string;
-  size: string; // 'S' | 'M' | 'L' | 'XL'
+  size: string;
   color: string;
-  color_code: string; // Hex color code
+  color_code: string;
   stock_quantity: number;
 }
 
@@ -41,7 +41,7 @@ export interface ProductImage {
 
 export interface Order {
   id: string;
-  user_id: string | null; // Nullable for Guest Checkout
+  user_id: string | null;
   guest_email?: string;
   guest_phone?: string;
   status: 'Pending' | 'Confirmed' | 'Shipped' | 'Delivered' | 'Cancelled';
@@ -50,7 +50,7 @@ export interface Order {
   shipping_address: Address;
   payment_status: 'Pending' | 'Paid' | 'Failed';
   payment_details?: {
-    method: 'Stripe' | 'Razorpay' | 'Simulated';
+    method: 'Simulated Demo' | 'Simulated UPI' | 'Simulated Card' | 'Simulated Wallet' | 'Simulated';
     transaction_id?: string;
   };
   created_at: string;

@@ -33,8 +33,7 @@ export default function Footer() {
             <ul className={styles.links}>
               <li><Link href="/login">My Account</Link></li>
               <li><Link href="/cart">Shopping Cart</Link></li>
-              <li><a href="#shipping">Shipping & Returns</a></li>
-              <li><a href="#size-chart">Size Guide</a></li>
+              <li><Link href="/privacy">Privacy Policy</Link></li>
             </ul>
           </div>
 

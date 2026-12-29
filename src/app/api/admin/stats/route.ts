@@ -1,26 +1,22 @@
-import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
-import { verifyJWT } from '@/lib/auth';
+import { requireAdmin } from '@/lib/auth-guards';
 import { db } from '@/lib/db';
+import { handleCorsOptions, jsonError, jsonOk, safeLogError } from '@/lib/security';
+
+const ALLOWED_METHODS = ['GET', 'OPTIONS'];
+
+export function OPTIONS(request: Request) {
+  return handleCorsOptions(request, ALLOWED_METHODS);
+}
 
 export async function GET() {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('token')?.value;
-
-    if (!token) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
-    const payload = await verifyJWT(token);
-    if (!payload || payload.role !== 'admin') {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const authResult = await requireAdmin();
+    if (!authResult.ok) return authResult.response;
 
     const stats = await db.getStats();
-    return NextResponse.json({ success: true, stats });
-  } catch (error: any) {
-    console.error('Stats fetching error', error);
-    return NextResponse.json({ error: 'Failed to retrieve stats.' }, { status: 500 });
+    return jsonOk({ success: true, stats });
+  } catch (error) {
+    safeLogError('GET /api/admin/stats', error);
+    return jsonError('Failed to retrieve stats.', 500);
   }
 }

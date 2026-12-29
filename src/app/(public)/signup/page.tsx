@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import TurnstileWidget from '@/components/TurnstileWidget';
 import styles from '../login/Auth.module.css';
 
 export default function SignupPage() {
@@ -11,11 +12,17 @@ export default function SignupPage() {
     name: '',
     email: '',
     phone: '',
-    password: ''
+    password: '',
+    website: '',
   });
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [verificationSent, setVerificationSent] = useState(false);
+  const [registered, setRegistered] = useState(false);
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -30,21 +37,27 @@ export default function SignupPage() {
       const res = await fetch('/api/auth/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form)
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          password: form.password,
+          website: form.website,
+          ...(turnstileToken ? { turnstileToken } : {}),
+        }),
       });
 
       if (res.ok) {
-        setVerificationSent(true);
-        // Automatically redirect to dashboard after a delay
+        setRegistered(true);
         setTimeout(() => {
           router.refresh();
           router.push('/dashboard');
-        }, 3000);
+        }, 1500);
       } else {
         const data = await res.json();
         setErrorMsg(data.error || 'Failed to register account.');
       }
-    } catch (e) {
+    } catch {
       setErrorMsg('A network error occurred. Please try again.');
     } finally {
       setLoading(false);
@@ -58,13 +71,28 @@ export default function SignupPage() {
         <h1 className={styles.title}>Create Account</h1>
         <div className={styles.divider}></div>
 
-        {verificationSent ? (
+        {registered ? (
           <div className={styles.successBanner}>
-            🎉 <strong>Registration Successful!</strong><br />
-            A verification link has been sent to <strong>{form.email}</strong>. Logging you in automatically...
+            <strong>Account Created!</strong>
+            <br />
+            Welcome to Streevastras. Redirecting you to your dashboard...
           </div>
         ) : (
           <form onSubmit={handleSignup} style={{ width: '100%' }}>
+            {/* Honeypot field for bot detection */}
+            <div style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true">
+              <label htmlFor="signup-website">Website</label>
+              <input
+                id="signup-website"
+                type="text"
+                name="website"
+                value={form.website}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+
             <div className="form-group">
               <label className="form-label">Full Name</label>
               <input
@@ -74,6 +102,9 @@ export default function SignupPage() {
                 onChange={handleChange}
                 className="form-input"
                 required
+                minLength={2}
+                maxLength={100}
+                autoComplete="name"
                 placeholder="e.g. Priyal Sharma"
               />
             </div>
@@ -87,7 +118,9 @@ export default function SignupPage() {
                 onChange={handleChange}
                 className="form-input"
                 required
-                placeholder="e.g. priya@example.com"
+                maxLength={254}
+                autoComplete="email"
+                placeholder="you@example.com"
               />
             </div>
 
@@ -100,7 +133,9 @@ export default function SignupPage() {
                 onChange={handleChange}
                 className="form-input"
                 required
-                placeholder="e.g. 9876543210"
+                maxLength={15}
+                autoComplete="tel"
+                placeholder="10-digit mobile number"
               />
             </div>
 
@@ -113,10 +148,14 @@ export default function SignupPage() {
                 onChange={handleChange}
                 className="form-input"
                 required
-                placeholder="Minimum 6 characters"
-                minLength={6}
+                placeholder="Minimum 10 characters"
+                minLength={10}
+                maxLength={128}
+                autoComplete="new-password"
               />
             </div>
+
+            <TurnstileWidget onVerify={handleTurnstileVerify} />
 
             {errorMsg && <div className={styles.errorText}>{errorMsg}</div>}
 
@@ -130,7 +169,7 @@ export default function SignupPage() {
           </form>
         )}
 
-        {!verificationSent && (
+        {!registered && (
           <p className={styles.switchAuthText}>
             Already have an account?{' '}
             <Link href="/login" className={styles.switchLink}>
