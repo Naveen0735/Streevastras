@@ -47,7 +47,8 @@ function createInitialDb(): LocalDbSchema {
   const seedAdminHash = process.env.SEED_ADMIN_PASSWORD_HASH?.trim();
   if (seedAdminEmail && seedAdminHash) {
     base.users.push({
-      id: generateSecureId('u'),
+      // Deterministic ID so sessions remain valid across serverless cold starts without a DB
+      id: 'u_admin_seed',
       name: process.env.SEED_ADMIN_NAME?.trim() || 'Streevastras Admin',
       email: seedAdminEmail,
       phone: process.env.SEED_ADMIN_PHONE?.trim() || '',
